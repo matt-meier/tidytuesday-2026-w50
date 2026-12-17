@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Years of Time Person of the Year (1927-2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --crimson: #B5121B;
+  --crimson-dark: #8F0D14;
+  --crimson-soft: #FDF2F2;
+  --crimson-border: #D96B70;
+  --canvas: #F5F4F0;
+  --card: #FFFFFF;
+  --rail: #E7E5DF;
+  --muted-tile: #F3F2EE;
+  --border: #D6D3CB;
+  --border-light: #E6E4DD;
+  --ink: #1B1E23;
+  --ink-muted: #4F555E;
+  --slate-bar: #5B626C;
+  --slate-pill: #3D444D;
+  --delta-bg: #E7E5DF;
+  --delta-ink: #262A30;
+  --focus-ring: #1B1E23;
+  --font-display: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 1201px;
+  margin: 0 auto;
+  padding: 10px 12px 10px;
+}
+
+/* Status / Error / Local File Loader Card */
+.status-overlay {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 560px;
+  text-align: center;
+}
+.status-overlay.hidden { display: none; }
+.status-overlay h2 {
+  font-family: var(--font-display);
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: var(--ink);
+}
+.status-overlay p {
+  margin: 0 0 12px;
+  color: var(--ink-muted);
+  font-size: 13.5px;
+}
+.file-picker-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 16px;
+  background: var(--crimson);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.file-picker-btn:hover { background: var(--crimson-dark); }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.time-badge {
+  flex: 0 0 auto;
+  width: 66px;
+  height: 36px;
+  display: block;
+}
+.header-copy {
+  min-width: 0;
+  flex: 1;
+}
+.app-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: 0.4px;
+  margin: 0 0 3px;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+.app-subtitle {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+
+/* Topline BAN Strip: 5 uniform neutral cards, zero red shading, zero category color overlap */
+.ban-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ban-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--slate-bar);
+  border-radius: 4px;
+  padding: 8px 10px;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.ban-card:last-child {
+  grid-column: 1 / -1;
+}
+.ban-card.interactive {
+  cursor: pointer;
+}
+.ban-card.interactive:hover {
+  border-color: var(--crimson);
+  border-top-color: var(--crimson);
+}
+.ban-card.active-ban {
+  border-color: var(--crimson);
+  border-top-color: var(--crimson);
+  background: var(--crimson-soft);
+}
+.ban-top {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ban-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.05;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ban-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.4px;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+.ban-sub {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 2px;
+  line-height: 1.25;
+}
+.ban-scope {
+  font-size: 11px;
+  color: var(--ink-muted);
+  margin-top: 1px;
+  line-height: 1.25;
+}
+
+/* Role Category Interactive Toolbar */
+.toolbar-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+.toolbar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.toolbar-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.toolbar-status {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.toolbar-status strong {
+  color: var(--crimson);
+}
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--muted-tile);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.role-pill:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+  background: var(--crimson-soft);
+}
+.role-pill[aria-pressed="true"] {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #FFFFFF;
+}
+.pill-count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.9;
+  font-weight: 400;
+}
+.role-pill[aria-pressed="true"] .pill-count {
+  font-weight: 700;
+  opacity: 1;
+}
+
+.mobile-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  margin-top: 7px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+.mobile-filter-toggle[aria-pressed="true"] {
+  background: var(--slate-pill);
+  border-color: var(--slate-pill);
+  color: #FFFFFF;
+}
+.mobile-filter-toggle.hidden { display: none; }
+
+/* Main Content Grid */
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+/* Matrix Section (Mobile-First: Decade blocks with 2-col legible cards) */
+.matrix-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px;
+}
+.matrix-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.decade-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.decade-label {
+  background: var(--rail);
+  color: var(--delta-ink);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 5px 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+.decade-match-pill {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--crimson);
+}
+.decade-cells {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+/* Individual Year Cell & Co-Honoree Split Cell */
+.year-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.year-cell.mobile-hidden {
+  display: none;
+}
+.honoree-btn {
+  position: relative;
+  width: 100%;
+  min-height: 54px;
+  padding: 6px 7px 7px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-bottom: 3px solid var(--slate-bar);
+  border-radius: 3px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2px;
+  color: var(--ink);
+  transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
+}
+.honoree-btn:hover {
+  border-color: var(--ink);
+  box-shadow: 0 1px 4px rgba(27, 30, 35, 0.14);
+  z-index: 2;
+}
+.honoree-btn.is-highlighted {
+  background: var(--crimson-soft);
+  border-color: var(--crimson-border);
+  border-bottom: 4px solid var(--crimson);
+  color: var(--ink);
+}
+.honoree-btn.is-highlighted:hover {
+  border-color: var(--crimson-dark);
+}
+.honoree-btn.is-muted {
+  background: var(--muted-tile);
+  border-color: var(--border-light);
+  border-bottom: 3px solid var(--border);
+  color: var(--ink-muted);
+}
+.honoree-btn.is-selected {
+  box-shadow: 0 0 0 2px var(--ink);
+  z-index: 3;
+}
+.cell-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  width: 100%;
+}
+.cell-year {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.honoree-btn.is-highlighted .cell-year {
+  color: var(--crimson);
+}
+.cell-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.badge-sym {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  padding: 1px 3px;
+  border-radius: 2px;
+}
+.badge-woman {
+  color: var(--crimson);
+  background: #FFFFFF;
+  border: 1px solid var(--crimson-border);
+}
+.badge-u30 {
+  background: var(--slate-pill);
+  color: #FFFFFF;
+  font-size: 9px;
+}
+.badge-rep {
+  background: var(--rail);
+  color: var(--delta-ink);
+  border: 1px solid var(--border);
+  font-size: 9px;
+}
+.cell-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: inherit;
+  word-break: break-word;
+}
+.cell-role-mobile {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  line-height: 1.15;
+}
+.honoree-btn.is-highlighted .cell-role-mobile {
+  color: var(--crimson);
+  font-weight: 700;
+}
+
+/* Split Co-honoree Cells */
+.year-cell.is-split .honoree-btn {
+  min-height: 44px;
+  padding: 4px 6px 5px;
+}
+.name-split {
+  display: none;
+}
+
+/* Legend & Marker Quick-Filter Strip */
+.legend-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--border-light);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.legend-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.swatch-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.swatch-box {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.swatch-crimson {
+  background: var(--crimson-soft);
+  border: 1px solid var(--crimson);
+  border-bottom: 3px solid var(--crimson);
+}
+.swatch-neutral {
+  background: var(--muted-tile);
+  border: 1px solid var(--border);
+  border-bottom: 3px solid var(--border);
+}
+.marker-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.marker-filter-btn:hover {
+  border-color: var(--crimson);
+  background: var(--crimson-soft);
+}
+.marker-filter-btn[aria-pressed="true"] {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #FFFFFF;
+}
+.marker-filter-btn[aria-pressed="true"] .badge-woman,
+.marker-filter-btn[aria-pressed="true"] .badge-u30,
+.marker-filter-btn[aria-pressed="true"] .badge-rep {
+  background: #FFFFFF;
+  color: var(--crimson);
+  border-color: #FFFFFF;
+}
+
+/* Right Column: How Roles Evolved + Key Trends */
+.side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.side-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px;
+}
+.side-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  margin: 0 0 3px;
+  color: var(--ink);
+}
+.side-sub {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+/* Role Evolution Chart (Mobile-first stacked bars < 480px, paired mirrored bars >= 480px) */
+.evo-head {
+  display: none;
+}
+.evo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.evo-row {
+  width: 100%;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  background: var(--card);
+  padding: 6px 7px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+.evo-row:hover {
+  border-color: var(--crimson);
+  background: var(--crimson-soft);
+}
+.evo-row.is-active {
+  border-color: var(--crimson);
+  background: var(--crimson-soft);
+}
+.evo-mobile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.evo-role-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.evo-row.is-active .evo-role-name {
+  color: var(--crimson);
+}
+.evo-bars-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.evo-bar-line {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: 5px;
+}
+.evo-era-tag {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.evo-track {
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  height: 10px;
+  background: var(--rail);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+.evo-fill {
+  display: block;
+  flex: 0 0 auto;
+  height: 100%;
+  background: var(--slate-bar);
+  border-radius: 2px;
+  transition: background-color 0.14s ease;
+}
+.evo-row.is-active .evo-fill {
+  background: var(--crimson);
+}
+.evo-val {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.evo-delta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 10.5px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  background: var(--delta-bg);
+  color: var(--delta-ink);
+  white-space: nowrap;
+}
+.evo-delta.is-up {
+  background: var(--slate-pill);
+  color: #FFFFFF;
+}
+.evo-row.is-active .evo-delta {
+  background: var(--crimson);
+  color: #FFFFFF;
+}
+
+/* Key Trends (clickable insights with dynamic bar mark highlight) */
+.trends-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.trend-item {
+  margin: 0;
+  padding: 0;
+}
+.trend-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-left: 3px solid var(--slate-bar);
+  border-radius: 0 4px 4px 0;
+  padding: 5px 7px 5px 8px;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.trend-btn:hover {
+  background: var(--crimson-soft);
+  border-color: var(--border-light);
+  border-left-color: var(--crimson);
+}
+.trend-btn[aria-pressed="true"] {
+  background: var(--crimson-soft);
+  border-color: var(--crimson-border);
+  border-left: 4px solid var(--crimson);
+  padding-left: 7px;
+}
+.trend-head {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  margin-bottom: 1px;
+  transition: color 0.14s ease;
+}
+.trend-btn:hover .trend-head,
+.trend-btn[aria-pressed="true"] .trend-head {
+  color: var(--crimson);
+}
+.trend-body {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.32;
+  margin: 0;
+}
+
+/* Branded Footer (tableau-dashboard-footer spec) */
+.branded-footer {
+  margin-top: 10px;
+  width: 100%;
+  min-height: 45px;
+  padding: 8px 18px;
+  background: rgba(231, 229, 223, 0.90);
+  border-radius: 0 50px 0 50px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+.footer-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.footer-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background-color 0.14s ease, transform 0.14s ease;
+}
+.footer-icon-link:hover {
+  background: rgba(27, 30, 35, 0.08);
+  transform: translateY(-1px);
+}
+.footer-icon-link svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+.footer-text {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.65px;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+/* Desktop Hover Preview Pill (hidden on touch devices) */
+.hover-pill {
+  position: fixed;
+  z-index: 900;
+  pointer-events: none;
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 7px 10px;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+  font-size: 11.5px;
+  line-height: 1.3;
+  max-width: 240px;
+  display: none;
+}
+.hover-pill.visible { display: block; }
+.hover-pill-title {
+  font-weight: 900;
+  margin-bottom: 2px;
+}
+.hover-pill-meta {
+  color: #D8DBE0;
+  font-size: 10.5px;
+}
+@media (hover: none), (pointer: coarse) {
+  .hover-pill { display: none !important; }
+}
+
+/* Touch-Dismissible Detail Pop-up (4-edge clamped, >=36px close button) */
+.detail-popup {
+  position: fixed;
+  z-index: 1000;
+  width: min(340px, calc(100vw - 20px));
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--crimson);
+  border-radius: 6px;
+  box-shadow: 0 12px 30px rgba(27, 30, 35, 0.28);
+  padding: 12px 14px 14px;
+  pointer-events: auto;
+  display: none;
+}
+.detail-popup.open { display: block; }
+.popup-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.popup-year-role {
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--crimson);
+  margin-bottom: 2px;
+}
+.popup-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--ink);
+}
+.popup-close {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--muted-tile);
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+.popup-close:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #FFFFFF;
+}
+.popup-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.popup-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--rail);
+  color: var(--delta-ink);
+}
+.popup-chip.accent {
+  background: var(--crimson);
+  color: #FFFFFF;
+}
+.popup-section-label {
+  font-size: 10.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--ink-muted);
+  margin: 8px 0 3px;
+}
+.popup-note {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+}
+.popup-shortlist {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+/* Breakpoint >= 480px: Side-by-side paired evolution bars */
+@media (min-width: 480px) {
+  .evo-head {
+    display: grid;
+    grid-template-columns: 112px 1fr 44px 1fr;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding: 0 5px 4px;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 4px;
+  }
+  .evo-head span:nth-child(2) { text-align: right; }
+  .evo-head span:nth-child(3) { text-align: center; }
+  .evo-head span:nth-child(4) { text-align: left; }
+
+  .evo-row {
+    display: grid;
+    grid-template-columns: 112px 1fr 44px 1fr;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 5px;
+    border: 1px solid transparent;
+  }
+  .evo-mobile-top {
+    display: contents;
+  }
+  .evo-role-name {
+    font-size: 11px;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .evo-delta {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: center;
+    font-size: 10px;
+    min-width: 40px;
+  }
+  .evo-bars-pair {
+    display: contents;
+  }
+  .evo-bar-line.is-early {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 4px;
+  }
+  .evo-bar-line.is-late {
+    grid-column: 4;
+    grid-row: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+  }
+  .evo-era-tag { display: none; }
+  .evo-bar-line.is-early .evo-track {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .evo-bar-line.is-late .evo-track {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+  }
+  .evo-val {
+    font-size: 10.5px;
+    min-width: 18px;
+  }
+  .evo-bar-line.is-early .evo-val {
+    text-align: right;
+  }
+  .evo-bar-line.is-late .evo-val {
+    text-align: left;
+  }
+}
+
+/* Breakpoint >= 640px: 5-col decade matrix & 5-col BAN strip */
+@media (min-width: 640px) {
+  .ban-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .ban-card:last-child {
+    grid-column: auto;
+  }
+  .decade-cells {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Breakpoint >= 960px: Full 1201px Tableau Public Desktop Frame with 10x10 Century Matrix */
+@media (min-width: 960px) {
+  .app-shell {
+    padding: 8px 10px 8px;
+  }
+  .app-header {
+    gap: 10px;
+    margin-bottom: 7px;
+  }
+  .time-badge {
+    width: 62px;
+    height: 34px;
+  }
+  .app-title {
+    font-size: 21px;
+    margin-bottom: 1px;
+  }
+  .app-subtitle {
+    font-size: 11.5px;
+  }
+
+  .ban-grid {
+    gap: 7px;
+    margin-bottom: 7px;
+  }
+  .ban-card {
+    padding: 6px 8px;
+  }
+  .ban-value {
+    font-size: 18px;
+  }
+  .ban-label {
+    font-size: 11px;
+  }
+  .ban-sub {
+    font-size: 10px;
+    margin-top: 1px;
+  }
+  .ban-scope {
+    font-size: 9.5px;
+  }
+
+  .toolbar-wrap {
+    padding: 5px 8px;
+    margin-bottom: 7px;
+  }
+  .toolbar-head {
+    margin-bottom: 4px;
+  }
+  .toolbar-title {
+    font-size: 11px;
+  }
+  .toolbar-status {
+    font-size: 11px;
+  }
+  .pill-row {
+    gap: 3px;
+  }
+  .role-pill {
+    min-height: 26px;
+    padding: 3px 5.5px;
+    font-size: 9.8px;
+  }
+  .mobile-filter-toggle {
+    display: none !important;
+  }
+
+  .main-grid {
+    grid-template-columns: minmax(0, 1fr) 326px;
+    gap: 8px;
+  }
+
+  .matrix-panel {
+    padding: 6px;
+  }
+  .matrix-grid {
+    gap: 3px;
+  }
+  .decade-row {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: 3px;
+    align-items: stretch;
+  }
+  .decade-label {
+    padding: 2px 3px;
+    font-size: 10.5px;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .decade-match-pill {
+    display: none;
+  }
+  .decade-cells {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .year-cell {
+    display: flex !important;
+    min-height: 46px;
+  }
+  .honoree-btn {
+    min-height: 46px;
+    height: 100%;
+    padding: 3px 4px 4px;
+    gap: 1px;
+  }
+  .year-cell.is-split {
+    gap: 2px;
+  }
+  .year-cell.is-split .name-full {
+    display: none;
+  }
+  .year-cell.is-split .name-split {
+    display: inline;
+  }
+  .year-cell.is-split .honoree-btn:nth-child(1) {
+    min-height: 25px;
+    height: auto;
+    flex: 1 1 auto;
+    padding: 2px 3px 2px;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1px;
+  }
+  .year-cell.is-split .honoree-btn:nth-child(1) .cell-top {
+    width: 100%;
+    gap: 2px;
+  }
+  .year-cell.is-split .honoree-btn:nth-child(1) .cell-year {
+    font-size: 8.5px;
+  }
+  .year-cell.is-split .honoree-btn:nth-child(2) {
+    min-height: 19px;
+    height: auto;
+    flex: 0 0 auto;
+    padding: 1.5px 3px 2px;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+  }
+  .year-cell.is-split .honoree-btn:nth-child(2) .cell-top {
+    width: auto;
+    flex-shrink: 0;
+    gap: 2px;
+  }
+  .year-cell.is-split .honoree-btn:nth-child(2) .cell-year {
+    display: none;
+  }
+  .year-cell.is-split .cell-name {
+    font-size: 8.5px;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+  }
+  .year-cell.is-split .honoree-btn:nth-child(2) .cell-name {
+    flex: 1;
+    text-align: left;
+  }
+  .cell-year {
+    font-size: 9px;
+  }
+  .badge-sym {
+    font-size: 8px;
+    padding: 0.5px 2px;
+  }
+  .badge-u30, .badge-rep {
+    font-size: 7.5px;
+  }
+  .cell-name {
+    font-size: 9.5px;
+    line-height: 1.1;
+  }
+  .cell-role-mobile {
+    display: none;
+  }
+
+  .legend-strip {
+    margin-top: 6px;
+    padding-top: 5px;
+    font-size: 10.5px;
+    gap: 6px;
+  }
+  .marker-filter-btn {
+    min-height: 24px;
+    padding: 2px 7px;
+    font-size: 10.5px;
+  }
+
+  .side-stack {
+    gap: 8px;
+  }
+  .side-card {
+    padding: 8px 9px;
+  }
+  .side-title {
+    font-size: 12.5px;
+    margin-bottom: 2px;
+  }
+  .side-sub {
+    font-size: 10.5px;
+    margin-bottom: 6px;
+  }
+  .evo-head {
+    grid-template-columns: 106px 1fr 40px 1fr;
+    font-size: 9px;
+    padding: 0 3px 3px;
+  }
+  .evo-list {
+    gap: 2px;
+  }
+  .evo-row {
+    grid-template-columns: 106px 1fr 40px 1fr;
+    padding: 3px 3px;
+  }
+  .evo-role-name {
+    font-size: 10px;
+  }
+  .evo-val {
+    font-size: 9.5px;
+    min-width: 15px;
+  }
+  .evo-delta {
+    font-size: 9px;
+    min-width: 36px;
+    padding: 1.5px 3px;
+  }
+  .trends-list {
+    gap: 3px;
+  }
+  .trend-btn {
+    padding: 3px 5px 3px 7px;
+  }
+  .trend-btn[aria-pressed="true"] {
+    padding-left: 6px;
+  }
+  .trend-head {
+    font-size: 10px;
+  }
+  .trend-body {
+    font-size: 10px;
+    line-height: 1.26;
+  }
+
+  .branded-footer {
+    margin-top: 8px;
+    height: 45px;
+    padding: 0 20px;
+  }
+  .footer-text {
+    font-size: 10.5px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div id="statusOverlay" class="status-overlay" role="status" aria-live="polite">
+    <h2>Loading 100 Years of Time Person of the Year</h2>
+    <p id="statusMessage">Fetching dataset...</p>
+    <div id="fileFallbackWrap" style="display:none; margin-top: 10px;">
+      <label class="file-picker-btn" for="localJsonInput">Select local data.json</label>
+      <input id="localJsonInput" class="sr-only" type="file" accept=".json,application/json">
+    </div>
+  </div>
+
+  <div id="appRoot" style="display:none;">
+    <header class="app-header">
+      <svg class="time-badge" viewBox="0 0 110 60" role="img" aria-label="TIME editorial header badge">
+        <rect x="0" y="0" width="110" height="60" rx="2" fill="#B5121B"/>
+        <text x="55" y="42" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="33" letter-spacing="1.5">TIME</text>
+      </svg>
+      <div class="header-copy">
+        <h1 class="app-title">100 Years of Time Person of the Year (1927-2026)</h1>
+        <p class="app-subtitle">Political leaders anchor every decade, while business and tech surged fourfold since 1977 and half of all individual women were named since 2015.</p>
+      </div>
+    </header>
+
+    <section class="ban-grid" id="banGrid" aria-label="Century headline metrics"></section>
+
+    <section class="toolbar-wrap" aria-label="Role category spotlight filter">
+      <div class="toolbar-head">
+        <span class="toolbar-title">Click a Role Category to Highlight Matching Honorees</span>
+        <span class="toolbar-status" id="toolbarStatus"></span>
+      </div>
+      <div class="pill-row" id="rolePillRow" role="group" aria-label="Role categories"></div>
+      <button type="button" id="mobileFilterToggle" class="mobile-filter-toggle hidden" aria-pressed="false">Show highlighted only</button>
+    </section>
+
+    <main class="main-grid">
+      <section class="matrix-panel" aria-label="10 by 10 Century Matrix from 1927 to 2026">
+        <div class="matrix-grid" id="matrixGrid"></div>
+        <div class="legend-strip">
+          <div class="legend-group">
+            <span class="swatch-item"><span class="swatch-box swatch-crimson" aria-hidden="true"></span>Highlighted</span>
+            <span class="swatch-item"><span class="swatch-box swatch-neutral" aria-hidden="true"></span>Muted</span>
+            <span>Tap any year for Wikipedia note &amp; shortlist</span>
+          </div>
+          <div class="legend-group" id="markerFilterGroup" role="group" aria-label="Spotlight special markers"></div>
+        </div>
+      </section>
+
+      <aside class="side-stack" aria-label="Role evolution and historical trends">
+        <section class="side-card">
+          <h2 class="side-title">How Roles Evolved: 1927-1976 vs. 1977-2026</h2>
+          <p class="side-sub">Click any role below to highlight its century footprint. Bars share a uniform scale (max 27).</p>
+          <div class="evo-head" aria-hidden="true">
+            <span>Role Category</span>
+            <span>1927-76 (n=52)</span>
+            <span>Shift</span>
+            <span>1977-26 (n=54)</span>
+          </div>
+          <div class="evo-list" id="evoList"></div>
+        </section>
+
+        <section class="side-card">
+          <h2 class="side-title">Key Trends &amp; Historical Turning Points</h2>
+          <p class="side-sub">Click any insight below to spotlight its matching honorees.</p>
+          <ul class="trends-list" id="trendsList"></ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="branded-footer" aria-label="Attribution and profile links">
+      <div class="footer-icons">
+        <a class="footer-icon-link" href="https://www.linkedin.com/in/meier2k8/" target="_blank" rel="noopener noreferrer" aria-label="Matt Meier LinkedIn profile">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="2" y="2" width="96" height="96" rx="20" fill="#0A66C2"/>
+            <circle cx="29.5" cy="29.5" r="7.2" fill="#FFFFFF"/>
+            <rect x="23.2" y="41.8" width="12.6" height="35.2" fill="#FFFFFF"/>
+            <path d="M43.8 41.8h12.1v4.8h.2c1.7-3.2 5.8-6.2 11.9-6.2 12.7 0 15.1 8.4 15.1 19.3V77H70.5V61.7c0-3.7-.1-8.4-5.1-8.4-5.1 0-5.9 4-5.9 8.1V77H43.8V41.8z" fill="#FFFFFF"/>
+          </svg>
+        </a>
+        <a class="footer-icon-link" href="https://public.tableau.com/app/profile/matt5450/vizzes" target="_blank" rel="noopener noreferrer" aria-label="Matt Meier Tableau Public profile">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <g fill="#7099A6">
+              <rect x="48.4" y="0.5" width="3.2" height="20"/>
+              <rect x="40" y="8.9" width="20" height="3.2"/>
+              <rect x="7.9" y="40.5" width="3.2" height="19"/>
+              <rect x="0" y="48.4" width="19" height="3.2"/>
+            </g>
+            <g fill="#5D6892">
+              <rect x="88.9" y="40.5" width="3.2" height="19"/>
+              <rect x="81" y="48.4" width="19" height="3.2"/>
+              <rect x="48.4" y="79.5" width="3.2" height="20"/>
+              <rect x="40" y="87.9" width="20" height="3.2"/>
+            </g>
+            <g fill="#EA9123">
+              <rect x="21.8" y="9.5" width="4.4" height="30"/>
+              <rect x="9" y="22.3" width="30" height="4.4"/>
+            </g>
+            <g fill="#5A879C">
+              <rect x="73.8" y="9.5" width="4.4" height="30"/>
+              <rect x="61" y="22.3" width="30" height="4.4"/>
+            </g>
+            <g fill="#C72035">
+              <rect x="21.8" y="60.5" width="4.4" height="30"/>
+              <rect x="9" y="73.3" width="30" height="4.4"/>
+            </g>
+            <g fill="#1F457E">
+              <rect x="73.8" y="60.5" width="4.4" height="30"/>
+              <rect x="61" y="73.3" width="30" height="4.4"/>
+            </g>
+            <g fill="#E8762C">
+              <rect x="47.2" y="32" width="5.6" height="36"/>
+              <rect x="32" y="47.2" width="36" height="5.6"/>
+            </g>
+          </svg>
+        </a>
+      </div>
+      <div class="footer-text">CREATED BY MATT MEIER &nbsp;&nbsp;|&nbsp;&nbsp; #TIDYTUESDAY 2026 WEEK 50 &nbsp;&nbsp;|&nbsp;&nbsp; SOURCE: WIKIPEDIA</div>
+    </footer>
+  </div>
+</div>
+
+<div id="hoverPill" class="hover-pill" aria-hidden="true"></div>
+
+<div id="detailPopup" class="detail-popup" role="dialog" aria-modal="false" aria-labelledby="popupName">
+  <div class="popup-header">
+    <div>
+      <div class="popup-year-role" id="popupYearRole"></div>
+      <h3 class="popup-name" id="popupName"></h3>
+    </div>
+    <button type="button" id="popupCloseBtn" class="popup-close" aria-label="Close honoree details">&times;</button>
+  </div>
+  <div class="popup-meta-strip" id="popupMetaStrip"></div>
+  <div class="popup-section-label">Selection Context (Wikipedia)</div>
+  <p class="popup-note" id="popupNote"></p>
+  <div class="popup-section-label" id="popupShortlistLabel">Published Shortlist</div>
+  <p class="popup-shortlist" id="popupShortlist"></p>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  var CACHE_KEY = "time_poty_century_v3";
+  var DATA = null;
+  var activeFilter = { type: "role", value: 0 };
+  var mobileMatchesOnly = false;
+  var selectedRecordIdx = null;
+  var lastScrollY = window.scrollY || 0;
+  var isCoarsePointer = window.matchMedia && window.matchMedia("(hover: none), (pointer: coarse)").matches;
+
+  var statusOverlay = document.getElementById("statusOverlay");
+  var statusMessage = document.getElementById("statusMessage");
+  var fileFallbackWrap = document.getElementById("fileFallbackWrap");
+  var localJsonInput = document.getElementById("localJsonInput");
+  var appRoot = document.getElementById("appRoot");
+  var banGrid = document.getElementById("banGrid");
+  var rolePillRow = document.getElementById("rolePillRow");
+  var toolbarStatus = document.getElementById("toolbarStatus");
+  var mobileFilterToggle = document.getElementById("mobileFilterToggle");
+  var matrixGrid = document.getElementById("matrixGrid");
+  var markerFilterGroup = document.getElementById("markerFilterGroup");
+  var evoList = document.getElementById("evoList");
+  var trendsList = document.getElementById("trendsList");
+  var hoverPill = document.getElementById("hoverPill");
+  var detailPopup = document.getElementById("detailPopup");
+  var popupCloseBtn = document.getElementById("popupCloseBtn");
+  var popupYearRole = document.getElementById("popupYearRole");
+  var popupName = document.getElementById("popupName");
+  var popupMetaStrip = document.getElementById("popupMetaStrip");
+  var popupNote = document.getElementById("popupNote");
+  var popupShortlistLabel = document.getElementById("popupShortlistLabel");
+  var popupShortlist = document.getElementById("popupShortlist");
+
+  function showError(msg, showPicker) {
+    statusOverlay.classList.remove("hidden");
+    appRoot.style.display = "none";
+    statusMessage.textContent = msg;
+    fileFallbackWrap.style.display = showPicker ? "block" : "none";
+  }
+
+  window.addEventListener("error", function(e) {
+    if (!DATA) {
+      showError("Runtime error while loading app: " + (e && e.message ? e.message : "Unknown error"), true);
+    }
+  });
+  window.addEventListener("unhandledrejection", function(e) {
+    if (!DATA) {
+      var reason = e && e.reason ? (e.reason.message || String(e.reason)) : "Unhandled promise rejection";
+      showError("Data load error: " + reason, true);
+    }
+  });
+
+  function xhrFallback(url) {
+    return new Promise(function(resolve, reject) {
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", url, true);
+      xhr.timeout = 10000;
+      xhr.onload = function() {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            resolve(JSON.parse(xhr.responseText));
+          } catch (err) {
+            reject(err);
+          }
+        } else {
+          reject(new Error("HTTP " + xhr.status));
+        }
+      };
+      xhr.onerror = function() { reject(new Error("Network error")); };
+      xhr.ontimeout = function() { reject(new Error("Request timed out")); };
+      xhr.send();
+    });
+  }
+
+  function loadData() {
+    var isLocalFile = window.location.protocol === "file:";
+    if (isLocalFile) {
+      showError("Opened directly from disk (file://). Browsers block local fetch requests. Click below to select data.json, or run py serve.py.", true);
+      return;
+    }
+
+    try {
+      var cached = sessionStorage.getItem(CACHE_KEY);
+      if (cached) {
+        var parsedCache = JSON.parse(cached);
+        if (parsedCache && Array.isArray(parsedCache.records) && parsedCache.records.length === 106) {
+          initApp(parsedCache);
+          return;
+        }
+      }
+    } catch (e) {}
+
+    var isLocalHost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+    var fetchOpts = { cache: isLocalHost ? "no-store" : "default" };
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = null;
+    if (controller) {
+      fetchOpts.signal = controller.signal;
+      timer = setTimeout(function() { controller.abort(); }, 10000);
+    }
+
+    fetch("./data.json", fetchOpts)
+      .then(function(res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function(json) {
+        if (timer) clearTimeout(timer);
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(json)); } catch (e) {}
+        initApp(json);
+      })
+      .catch(function() {
+        if (timer) clearTimeout(timer);
+        xhrFallback("./data.json")
+          .then(function(json) {
+            try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(json)); } catch (e) {}
+            initApp(json);
+          })
+          .catch(function(err) {
+            showError("Could not load ./data.json (" + err.message + "). Select data.json manually or serve over HTTP/HTTPS.", true);
+          });
+      });
+  }
+
+  localJsonInput.addEventListener("change", function(evt) {
+    var file = evt.target.files && evt.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function() {
+      try {
+        var json = JSON.parse(String(reader.result));
+        initApp(json);
+      } catch (err) {
+        showError("Invalid JSON file selected: " + err.message, true);
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  function recordMatchesFilter(rec) {
+    if (activeFilter.type === "all") return true;
+    if (activeFilter.type === "role") return rec.r === activeFilter.value;
+    if (activeFilter.type === "political") return rec.r === 0 || rec.r === 1;
+    if (activeFilter.type === "activists_collective") return rec.r === 3 || rec.g === 2;
+    if (activeFilter.type === "woman") return rec.g === 1;
+    if (activeFilter.type === "under30") return rec.a !== null && rec.a < 30;
+    if (activeFilter.type === "repeat") return rec.t >= 2;
+    return true;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function buildBans() {
+    var s = DATA.stats;
+    var bans = [
+      {
+        id: "all",
+        filter: { type: "all", value: null },
+        val: s.total_years + " YEARS",
+        label: "",
+        sub: s.total_selections + " Selections (" + s.co_honoree_years + " Co-honoree Years)",
+        scope: "1927 to 2026 complete century"
+      },
+      {
+        id: "political",
+        filter: { type: "political", value: null },
+        val: s.political_pct + "%",
+        label: "POLITICAL",
+        sub: s.political_count + " Selections (Century-Long Core)",
+        scope: s.hos_count + " Heads of State, " + s.pub_count + " Public Officials"
+      },
+      {
+        id: "biz",
+        filter: { type: "role", value: 2 },
+        val: s.biz_pct + "%",
+        label: "BUSINESS & TECH",
+        sub: s.biz_count + " Selections (" + s.biz_late + " Since 1977)",
+        scope: "Rose from " + s.biz_early + " early automakers to " + s.biz_late + " modern tech & media"
+      },
+      {
+        id: "woman",
+        filter: { type: "woman", value: null },
+        val: s.women_pct + "%",
+        label: "WOMEN",
+        sub: s.women_count + " Individual Women (" + s.women_since_2015 + " Since 2015)",
+        scope: "Half named in the last 12 years"
+      },
+      {
+        id: "under30",
+        filter: { type: "under30", value: null },
+        val: s.under30_count + "",
+        label: "UNDER AGE 30",
+        sub: s.under30_indiv_pct + "% of Individual Honorees",
+        scope: "Thunberg (16), Lindbergh (25), Elizabeth II (26), Zuckerberg (26)"
+      }
+    ];
+
+    banGrid.innerHTML = "";
+    bans.forEach(function(b) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ban-card interactive";
+      btn.setAttribute("data-ban-id", b.id);
+      btn.innerHTML =
+        '<div class="ban-top"><span class="ban-value">' + escapeHtml(b.val) + '</span>' +
+        (b.label ? '<span class="ban-label">' + escapeHtml(b.label) + '</span>' : '') +
+        '</div>' +
+        '<div class="ban-sub">' + escapeHtml(b.sub) + '</div>' +
+        '<div class="ban-scope">' + escapeHtml(b.scope) + '</div>';
+      btn.addEventListener("click", function() {
+        setFilter(b.filter.type, b.filter.value);
+      });
+      banGrid.appendChild(btn);
+    });
+  }
+
+  function buildRolePills() {
+    rolePillRow.innerHTML = "";
+
+    DATA.evolution.forEach(function(e) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "role-pill";
+      btn.setAttribute("data-role-idx", String(e.ri));
+      btn.setAttribute("aria-pressed", "false");
+      btn.innerHTML = escapeHtml(e.role) + ' <span class="pill-count">' + e.total + '</span>';
+      btn.addEventListener("click", function() {
+        if (activeFilter.type === "role" && activeFilter.value === e.ri) {
+          setFilter("all", null);
+        } else {
+          setFilter("role", e.ri);
+        }
+      });
+      rolePillRow.appendChild(btn);
+    });
+
+    var allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = "role-pill";
+    allBtn.setAttribute("data-role-idx", "all");
+    allBtn.setAttribute("aria-pressed", "false");
+    allBtn.innerHTML = 'All Categories <span class="pill-count">' + DATA.stats.total_selections + '</span>';
+    allBtn.addEventListener("click", function() {
+      setFilter("all", null);
+    });
+    rolePillRow.appendChild(allBtn);
+  }
+
+  function buildMarkerFilters() {
+    var s = DATA.stats;
+    var items = [
+      { type: "woman", badge: '<span class="badge-sym badge-woman" aria-hidden="true">&#9792;</span>', label: "Woman (" + s.women_count + ")" },
+      { type: "under30", badge: '<span class="badge-sym badge-u30" aria-hidden="true">&lt;30</span>', label: "Under 30 (" + s.under30_count + ")" },
+      { type: "repeat", badge: '<span class="badge-sym badge-rep" aria-hidden="true">2&times;</span>', label: "Repeat (" + s.repeat_rows + ")" }
+    ];
+    markerFilterGroup.innerHTML = "";
+    items.forEach(function(it) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "marker-filter-btn";
+      btn.setAttribute("data-marker-type", it.type);
+      btn.setAttribute("aria-pressed", "false");
+      btn.innerHTML = it.badge + "<span>" + escapeHtml(it.label) + "</span>";
+      btn.addEventListener("click", function() {
+        if (activeFilter.type === it.type) {
+          setFilter("all", null);
+        } else {
+          setFilter(it.type, null);
+        }
+      });
+      markerFilterGroup.appendChild(btn);
+    });
+  }
+
+  function buildMatrix() {
+    var byYear = {};
+    DATA.records.forEach(function(rec, idx) {
+      if (!byYear[rec.y]) byYear[rec.y] = [];
+      byYear[rec.y].push({ rec: rec, idx: idx });
+    });
+
+    matrixGrid.innerHTML = "";
+    for (var d = 0; d < 10; d++) {
+      var startY = 1927 + d * 10;
+      var endY = startY + 9;
+      var rowEl = document.createElement("div");
+      rowEl.className = "decade-row";
+      rowEl.setAttribute("data-decade-idx", String(d));
+
+      var labelEl = document.createElement("div");
+      labelEl.className = "decade-label";
+      labelEl.innerHTML = '<span>' + startY + '-' + endY + '</span><span class="decade-match-pill" id="decMatch' + d + '"></span>';
+      rowEl.appendChild(labelEl);
+
+      var cellsWrap = document.createElement("div");
+      cellsWrap.className = "decade-cells";
+
+      for (var y = startY; y <= endY; y++) {
+        var entries = byYear[y] || [];
+        var cellEl = document.createElement("div");
+        cellEl.className = "year-cell" + (entries.length > 1 ? " is-split" : "");
+        cellEl.setAttribute("data-year", String(y));
+
+        entries.forEach(function(item) {
+          var rec = item.rec;
+          var idx = item.idx;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "honoree-btn";
+          btn.setAttribute("data-rec-idx", String(idx));
+
+          var roleName = DATA.roles[rec.r];
+          var ariaParts = [rec.y, rec.n, roleName];
+          if (rec.g === 1) ariaParts.push("Woman");
+          if (rec.a !== null && rec.a < 30) ariaParts.push("Under age 30, age " + rec.a);
+          if (rec.t >= 2) ariaParts.push("Repeat honoree " + rec.t + " times");
+          btn.setAttribute("aria-label", ariaParts.join(", "));
+
+          var badgesHtml = "";
+          if (rec.g === 1) badgesHtml += '<span class="badge-sym badge-woman" title="Woman" aria-hidden="true">&#9792;</span>';
+          if (rec.a !== null && rec.a < 30) badgesHtml += '<span class="badge-sym badge-u30" title="Under Age 30" aria-hidden="true">&lt;30</span>';
+          if (rec.t >= 2) badgesHtml += '<span class="badge-sym badge-rep" title="Named ' + rec.t + ' times" aria-hidden="true">' + rec.t + '&times;</span>';
+
+          btn.innerHTML =
+            '<div class="cell-top">' +
+              '<span class="cell-year">' + rec.y + '</span>' +
+              (badgesHtml ? '<span class="cell-badges">' + badgesHtml + '</span>' : '') +
+            '</div>' +
+            '<div class="cell-name">' + (rec.ssn ? ('<span class="name-full">' + escapeHtml(rec.n) + '</span><span class="name-split">' + escapeHtml(rec.ssn) + '</span>') : escapeHtml(rec.sn)) + '</div>' +
+            '<div class="cell-role-mobile">' + escapeHtml(roleName) + '</div>';
+
+          btn.addEventListener("click", function(evt) {
+            evt.stopPropagation();
+            openDetailPopup(idx, btn);
+          });
+
+          if (!isCoarsePointer) {
+            btn.addEventListener("mouseenter", function(evt) {
+              showHoverPill(idx, evt);
+            });
+            btn.addEventListener("mousemove", function(evt) {
+              positionHoverPill(evt);
+            });
+            btn.addEventListener("mouseleave", hideHoverPill);
+          }
+
+          cellEl.appendChild(btn);
+        });
+
+        cellsWrap.appendChild(cellEl);
+      }
+
+      rowEl.appendChild(cellsWrap);
+      matrixGrid.appendChild(rowEl);
+    }
+  }
+
+  function buildEvolutionChart() {
+    var maxVal = 0;
+    DATA.evolution.forEach(function(e) {
+      if (e.early > maxVal) maxVal = e.early;
+      if (e.late > maxVal) maxVal = e.late;
+    });
+
+    evoList.innerHTML = "";
+    DATA.evolution.forEach(function(e) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "evo-row";
+      btn.setAttribute("data-evo-role", String(e.ri));
+
+      var earlyW = maxVal > 0 ? Math.round((e.early / maxVal) * 1000) / 10 : 0;
+      var lateW = maxVal > 0 ? Math.round((e.late / maxVal) * 1000) / 10 : 0;
+
+      var deltaTxt = "= 0";
+      var deltaCls = "evo-delta";
+      if (e.delta > 0) {
+        deltaTxt = "\u25B2 +" + e.delta;
+        deltaCls = "evo-delta is-up";
+      } else if (e.delta < 0) {
+        deltaTxt = "\u25BC " + e.delta;
+      }
+
+      btn.setAttribute("aria-label", e.role + ": " + e.early + " selections in 1927-1976, " + e.late + " in 1977-2026, shift " + (e.delta >= 0 ? "+" + e.delta : e.delta));
+
+      btn.innerHTML =
+        '<div class="evo-mobile-top">' +
+          '<span class="evo-role-name">' + escapeHtml(e.role) + '</span>' +
+          '<span class="' + deltaCls + '">' + escapeHtml(deltaTxt) + '</span>' +
+        '</div>' +
+        '<div class="evo-bars-pair">' +
+          '<div class="evo-bar-line is-early">' +
+            '<span class="evo-era-tag">1927-76</span>' +
+            '<span class="evo-track"><span class="evo-fill" style="width:' + earlyW + '%"></span></span>' +
+            '<span class="evo-val">' + e.early + '</span>' +
+          '</div>' +
+          '<div class="evo-bar-line is-late">' +
+            '<span class="evo-era-tag">1977-26</span>' +
+            '<span class="evo-track"><span class="evo-fill" style="width:' + lateW + '%"></span></span>' +
+            '<span class="evo-val">' + e.late + '</span>' +
+          '</div>' +
+        '</div>';
+
+      btn.addEventListener("click", function() {
+        if (activeFilter.type === "role" && activeFilter.value === e.ri) {
+          setFilter("all", null);
+        } else {
+          setFilter("role", e.ri);
+        }
+      });
+
+      evoList.appendChild(btn);
+    });
+  }
+
+  function buildTrends() {
+    var s = DATA.stats;
+    var items = [
+      {
+        id: "political",
+        filter: { type: "political", value: null },
+        head: "The Enduring Constant: Political Power (" + s.political_pct + "%)",
+        body: "Heads of state (" + s.hos_count + ") and public officials (" + s.pub_count + ") form " + s.political_count + " of " + s.total_selections + " selections, led by Franklin D. Roosevelt as the sole 3-time honoree (1932, 1934, 1941)."
+      },
+      {
+        id: "biz",
+        filter: { type: "role", value: 2 },
+        head: "Modern Surge: Business & Tech (2 to 8)",
+        body: "After two early automakers (Chrysler 1928, Curtice 1955), selections quadrupled in the last 50 years, led by The Computer (1982), Grove, Bezos, Zuckerberg, Musk, and back-to-back AI honors in 2025 and 2026."
+      },
+      {
+        id: "activists_collective",
+        filter: { type: "activists_collective", value: null },
+        head: "Activists Doubled & Collective Covers Rose",
+        body: "Activists and movements grew from 3 to 6 selections, while collective covers across all roles rose from " + s.group_early + " (13.5%) in 1927-1976 to " + s.group_late + " (24.1%) in 1977-2026."
+      },
+      {
+        id: "woman",
+        filter: { type: "woman", value: null },
+        head: "Gender Inflection: Half of Women Since 2015",
+        body: "Only " + s.women_count + " individual women (" + s.women_pct + "%) have been named. Four were honored from 2015 to 2026 (Merkel, Thunberg, Harris, Swift), matching the prior 88 years combined."
+      },
+      {
+        id: "under30",
+        filter: { type: "under30", value: null },
+        head: "Youth Is Rare: Median Age " + s.median_age,
+        body: "Just " + s.under30_count + " of " + s.indiv_count + " individual honorees were under 30: Greta Thunberg (16), Charles Lindbergh (25), Elizabeth II (26), and Mark Zuckerberg (26)."
+      }
+    ];
+
+    trendsList.innerHTML = "";
+    items.forEach(function(it) {
+      var li = document.createElement("li");
+      li.className = "trend-item";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "trend-btn";
+      btn.setAttribute("data-trend-id", it.id);
+      btn.setAttribute("aria-pressed", "false");
+      btn.innerHTML = '<div class="trend-head">' + escapeHtml(it.head) + '</div><p class="trend-body">' + escapeHtml(it.body) + '</p>';
+      btn.addEventListener("click", function() {
+        var alreadyActive =
+          activeFilter.type === it.filter.type &&
+          (it.filter.value === null || activeFilter.value === it.filter.value);
+        if (alreadyActive) {
+          setFilter("all", null);
+        } else {
+          setFilter(it.filter.type, it.filter.value);
+        }
+      });
+      li.appendChild(btn);
+      trendsList.appendChild(li);
+    });
+  }
+
+  function setFilter(type, value) {
+    closeDetailPopup();
+    activeFilter = { type: type, value: value };
+    if (type === "all") {
+      mobileMatchesOnly = false;
+    }
+    syncUI();
+  }
+
+  function syncUI() {
+    var totalMatches = 0;
+    var earlyMatches = 0;
+    var lateMatches = 0;
+    var decadeCounts = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+    var isAll = activeFilter.type === "all";
+    var btns = matrixGrid.querySelectorAll(".honoree-btn");
+    btns.forEach(function(btn) {
+      var idx = Number(btn.getAttribute("data-rec-idx"));
+      var rec = DATA.records[idx];
+      var match = recordMatchesFilter(rec);
+      btn.classList.remove("is-highlighted", "is-muted");
+      if (!isAll) {
+        btn.classList.add(match ? "is-highlighted" : "is-muted");
+      }
+      if (match) {
+        totalMatches++;
+        if (rec.y <= 1976) earlyMatches++; else lateMatches++;
+        var dIdx = Math.floor((rec.y - 1927) / 10);
+        if (dIdx >= 0 && dIdx < 10) decadeCounts[dIdx]++;
+      }
+    });
+
+    var cells = matrixGrid.querySelectorAll(".year-cell");
+    cells.forEach(function(cell) {
+      var childBtns = cell.querySelectorAll(".honoree-btn");
+      var anyMatch = false;
+      childBtns.forEach(function(cb) {
+        if (recordMatchesFilter(DATA.records[Number(cb.getAttribute("data-rec-idx"))])) anyMatch = true;
+      });
+      if (!isAll && mobileMatchesOnly && !anyMatch) {
+        cell.classList.add("mobile-hidden");
+      } else {
+        cell.classList.remove("mobile-hidden");
+      }
+    });
+
+    for (var d = 0; d < 10; d++) {
+      var decEl = document.getElementById("decMatch" + d);
+      if (decEl) {
+        decEl.textContent = isAll ? "10 yrs" : (decadeCounts[d] + (decadeCounts[d] === 1 ? " match" : " matches"));
+      }
+    }
+
+    rolePillRow.querySelectorAll(".role-pill").forEach(function(p) {
+      var attr = p.getAttribute("data-role-idx");
+      var pressed = (isAll && attr === "all") || (activeFilter.type === "role" && attr === String(activeFilter.value));
+      p.setAttribute("aria-pressed", pressed ? "true" : "false");
+    });
+
+    markerFilterGroup.querySelectorAll(".marker-filter-btn").forEach(function(m) {
+      var mt = m.getAttribute("data-marker-type");
+      m.setAttribute("aria-pressed", activeFilter.type === mt ? "true" : "false");
+    });
+
+    banGrid.querySelectorAll(".ban-card").forEach(function(card) {
+      var bid = card.getAttribute("data-ban-id");
+      var active =
+        (bid === "political" && activeFilter.type === "political") ||
+        (bid === "biz" && activeFilter.type === "role" && activeFilter.value === 2) ||
+        (bid === "woman" && activeFilter.type === "woman") ||
+        (bid === "under30" && activeFilter.type === "under30");
+      card.classList.toggle("active-ban", active);
+    });
+
+    evoList.querySelectorAll(".evo-row").forEach(function(row) {
+      var ri = Number(row.getAttribute("data-evo-role"));
+      var active = (activeFilter.type === "role" && activeFilter.value === ri) ||
+                   (activeFilter.type === "political" && (ri === 0 || ri === 1)) ||
+                   (activeFilter.type === "activists_collective" && (ri === 3 || ri === 4));
+      row.classList.toggle("is-active", active);
+    });
+
+    trendsList.querySelectorAll(".trend-btn").forEach(function(btn) {
+      var tid = btn.getAttribute("data-trend-id");
+      var active =
+        (tid === "political" && activeFilter.type === "political") ||
+        (tid === "biz" && activeFilter.type === "role" && activeFilter.value === 2) ||
+        (tid === "activists_collective" && activeFilter.type === "activists_collective") ||
+        (tid === "woman" && activeFilter.type === "woman") ||
+        (tid === "under30" && activeFilter.type === "under30");
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    var label = "All Categories";
+    if (activeFilter.type === "role") label = DATA.roles[activeFilter.value];
+    else if (activeFilter.type === "political") label = "Political (Heads of State + Public Officials)";
+    else if (activeFilter.type === "activists_collective") label = "Activists & Collective Covers";
+    else if (activeFilter.type === "woman") label = "Individual Women";
+    else if (activeFilter.type === "under30") label = "Under Age 30";
+    else if (activeFilter.type === "repeat") label = "Repeat Honorees";
+
+    toolbarStatus.innerHTML = 'Active: <strong>' + escapeHtml(label) + '</strong> (' + totalMatches + ' total: ' + earlyMatches + ' early, ' + lateMatches + ' late)';
+
+    if (isAll) {
+      mobileFilterToggle.classList.add("hidden");
+    } else {
+      mobileFilterToggle.classList.remove("hidden");
+      mobileFilterToggle.setAttribute("aria-pressed", mobileMatchesOnly ? "true" : "false");
+      mobileFilterToggle.textContent = mobileMatchesOnly ? ("Showing " + totalMatches + " highlighted (tap for all 100 yrs)") : ("Show highlighted only (" + totalMatches + ")");
+    }
+  }
+
+  mobileFilterToggle.addEventListener("click", function() {
+    mobileMatchesOnly = !mobileMatchesOnly;
+    syncUI();
+  });
+
+  function showHoverPill(idx, evt) {
+    if (detailPopup.classList.contains("open")) return;
+    var rec = DATA.records[idx];
+    var roleName = DATA.roles[rec.r];
+    var ageStr = rec.a !== null ? (" | Age ~" + rec.a) : " | Collective / Abstract";
+    hoverPill.innerHTML =
+      '<div class="hover-pill-title">' + rec.y + ": " + escapeHtml(rec.n) + '</div>' +
+      '<div class="hover-pill-meta">' + escapeHtml(roleName) + escapeHtml(ageStr) + '<br>Click card for full note &amp; shortlist</div>';
+    hoverPill.classList.add("visible");
+    positionHoverPill(evt);
+  }
+
+  function positionHoverPill(evt) {
+    if (!hoverPill.classList.contains("visible")) return;
+    var pad = 12;
+    var pw = hoverPill.offsetWidth || 220;
+    var ph = hoverPill.offsetHeight || 56;
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var x = evt.clientX + 14;
+    var y = evt.clientY + 14;
+    if (x + pw + pad > vw) x = Math.max(pad, evt.clientX - pw - 14);
+    if (y + ph + pad > vh) y = Math.max(pad, evt.clientY - ph - 14);
+    hoverPill.style.left = x + "px";
+    hoverPill.style.top = y + "px";
+  }
+
+  function hideHoverPill() {
+    hoverPill.classList.remove("visible");
+  }
+
+  function openDetailPopup(idx, anchorBtn) {
+    hideHoverPill();
+
+    if (selectedRecordIdx !== null) {
+      var prev = matrixGrid.querySelector('.honoree-btn[data-rec-idx="' + selectedRecordIdx + '"]');
+      if (prev) prev.classList.remove("is-selected");
+    }
+
+    selectedRecordIdx = idx;
+    anchorBtn.classList.add("is-selected");
+
+    var rec = DATA.records[idx];
+    var roleName = DATA.roles[rec.r];
+    var genderName = DATA.genders[rec.g];
+
+    popupYearRole.textContent = rec.y + "  |  " + roleName;
+    popupName.textContent = rec.n;
+
+    var chips = [];
+    chips.push('<span class="popup-chip">' + escapeHtml(genderName) + '</span>');
+    if (rec.a !== null) {
+      var u30Class = rec.a < 30 ? " accent" : "";
+      chips.push('<span class="popup-chip' + u30Class + '">Approx. Age ' + rec.a + '</span>');
+    }
+    if (rec.l) {
+      chips.push('<span class="popup-chip">Lifetime: ' + escapeHtml(rec.l) + '</span>');
+    }
+    if (rec.t >= 2) {
+      chips.push('<span class="popup-chip accent">Named ' + rec.t + ' Times</span>');
+    }
+    popupMetaStrip.innerHTML = chips.join("");
+
+    popupNote.textContent = rec.nt;
+
+    if (rec.ru) {
+      popupShortlistLabel.textContent = rec.rc ? ("Published Shortlist (" + rec.rc + " Finalists)") : "Published Shortlist";
+      popupShortlist.textContent = rec.ru;
+    } else {
+      popupShortlistLabel.textContent = "Published Shortlist";
+      popupShortlist.textContent = "Time did not release an official shortlist for " + rec.y + ".";
+    }
+
+    detailPopup.classList.add("open");
+    clampPopupPosition(anchorBtn);
+    lastScrollY = window.scrollY || 0;
+  }
+
+  function clampPopupPosition(anchorBtn) {
+    var rect = anchorBtn.getBoundingClientRect();
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var margin = 10;
+    var pw = detailPopup.offsetWidth || Math.min(340, vw - 20);
+    var ph = detailPopup.offsetHeight || 260;
+
+    var left = rect.left + (rect.width / 2) - (pw / 2);
+    var top = rect.bottom + 8;
+
+    if (top + ph + margin > vh) {
+      top = rect.top - ph - 8;
+    }
+    if (top < margin) {
+      top = Math.max(margin, (vh - ph) / 2);
+    }
+    if (left + pw + margin > vw) {
+      left = vw - pw - margin;
+    }
+    if (left < margin) {
+      left = margin;
+    }
+
+    detailPopup.style.left = Math.round(left) + "px";
+    detailPopup.style.top = Math.round(top) + "px";
+  }
+
+  function closeDetailPopup() {
+    if (!detailPopup.classList.contains("open")) return;
+    detailPopup.classList.remove("open");
+    if (selectedRecordIdx !== null) {
+      var prev = matrixGrid.querySelector('.honoree-btn[data-rec-idx="' + selectedRecordIdx + '"]');
+      if (prev) prev.classList.remove("is-selected");
+      selectedRecordIdx = null;
+    }
+  }
+
+  popupCloseBtn.addEventListener("click", function(evt) {
+    evt.stopPropagation();
+    closeDetailPopup();
+  });
+
+  detailPopup.addEventListener("pointerdown", function(evt) {
+    evt.stopPropagation();
+  });
+
+  document.addEventListener("pointerdown", function(evt) {
+    if (!detailPopup.classList.contains("open")) return;
+    if (detailPopup.contains(evt.target)) return;
+    if (evt.target.closest && evt.target.closest(".honoree-btn")) return;
+    closeDetailPopup();
+  });
+
+  document.addEventListener("keydown", function(evt) {
+    if (evt.key === "Escape") {
+      closeDetailPopup();
+    }
+  });
+
+  window.addEventListener("resize", function() {
+    closeDetailPopup();
+    hideHoverPill();
+  });
+
+  window.addEventListener("scroll", function() {
+    if (!detailPopup.classList.contains("open")) return;
+    var curY = window.scrollY || 0;
+    if (isCoarsePointer && Math.abs(curY - lastScrollY) > 24) {
+      closeDetailPopup();
+    }
+  }, { passive: true });
+
+  function initApp(json) {
+    DATA = json;
+    statusOverlay.classList.add("hidden");
+    appRoot.style.display = "block";
+    buildBans();
+    buildRolePills();
+    buildMarkerFilters();
+    buildMatrix();
+    buildEvolutionChart();
+    buildTrends();
+    syncUI();
+  }
+
+  loadData();
+})();
+</script>
+</body>
+</html>
